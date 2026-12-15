@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetPedia</title>
+    <link rel="icon" type="image/png" href="/pic/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="dark-mode">
+
+    <!-- ===== LOGIN MODAL ===== -->
+    <div id="login-modal" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-logo"><i class="fa-solid fa-paw"></i> PetPedia</div>
+            <div class="modal-tabs">
+                <button class="modal-tab active" id="tab-login" onclick="switchTab('login')">Sign In</button>
+                <button class="modal-tab" id="tab-register" onclick="switchTab('register')">Register</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="login-form" class="auth-form" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="login-username"><i class="fa-solid fa-user"></i> Username</label>
+                    <input type="text" id="login-username" placeholder="Enter your username" required
+                        autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label for="login-password"><i class="fa-solid fa-lock"></i> Password</label>
+                    <input type="password" id="login-password" placeholder="Enter your password" required
+                        autocomplete="current-password">
+                </div>
+                <p id="login-error" class="auth-error"></p>
+                <button type="submit" class="auth-btn">Sign In <i class="fa-solid fa-arrow-right"></i></button>
+                <div class="auth-helper-text">
+                    Don't have an account? <a href="javascript:void(0)" onclick="switchTab('register')">Sign Up</a>
+                </div>
+            </form>
+
+            <!-- Register Form -->
+            <form id="register-form" class="auth-form hidden" onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label for="reg-username"><i class="fa-solid fa-user"></i> Username</label>
+                    <input type="text" id="reg-username" placeholder="Choose a username" required
+                        autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label for="reg-password"><i class="fa-solid fa-lock"></i> Password</label>
+                    <input type="password" id="reg-password" placeholder="Choose a password" required
+                        autocomplete="new-password">
+                    <div id="pw-strength" class="pw-feedback"></div>
+                </div>
+                <div class="form-group">
+                    <label for="reg-confirm"><i class="fa-solid fa-lock"></i> Confirm Password</label>
+                    <input type="password" id="reg-confirm" placeholder="Confirm your password" required
+                        autocomplete="new-password">
+                    <div id="pw-match" class="pw-feedback"></div>
+                </div>
+                <p id="register-error" class="auth-error"></p>
+                <button type="submit" class="auth-btn">Create Account <i class="fa-solid fa-arrow-right"></i></button>
+                <button type="button" class="auth-btn guest-btn" onclick="handleGuestLogin()"><i
+                        class="fa-solid fa-user-secret"></i> Continue as Guest</button>
+                <div class="auth-helper-text">
+                    Already have an account? <a href="javascript:void(0)" onclick="switchTab('login')">Sign In</a>
+                </div>
+            </form>
+        </div>
+    </div>
+    <!-- ===== ABOUT MODAL ===== -->
+    <div id="about-modal" class="modal-overlay hidden">
+        <div class="modal-box">
+            <button class="modal-close-btn" onclick="closeAboutModal()"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-logo"><i class="fa-solid fa-circle-info"></i> <span data-i18n="aboutModalTitle">About
+                    PetPedia</span></div>
+            <div class="about-content">
+                <p class="about-story" data-i18n="aboutStory">PetPedia is a digital sanctuary dedicated to the
+                    incredible wildlife of the Philippines. From the majestic Philippine Eagle to the unique species of
+                    Aklan, we aim to provide a comprehensive, interactive, and beautifully designed encyclopedia for
+                    students, nature lovers, and explorers.</p>
+                <div class="about-divider"></div>
+                <div class="about-stats-grid">
+                    <div class="about-stat-item">
+                        <span class="stat-value">15+</span>
+                        <span class="stat-label" data-i18n="statAnimals">Species</span>
+                    </div>
+                    <div class="about-stat-item">
+                        <span class="stat-value">3</span>
+                        <span class="stat-label" data-i18n="statLangs">Languages</span>
+                    </div>
+                    <div class="about-stat-item">
+                        <span class="stat-value">Aklan</span>
+                        <span class="stat-label" data-i18n="statOrigin">Origin</span>
+                    </div>
+                </div>
+                <div class="about-footer-info">
+                    <p data-i18n="aboutCreator">Created with passion by Lawrence Magharing</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ===== FEEDBACK MODAL ===== -->
+    <div id="feedback-modal" class="modal-overlay hidden">
+        <div class="modal-box">
+            <button class="modal-close-btn" onclick="closeFeedbackModal()"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-logo"><i class="fa-solid fa-comment-dots"></i> Send Feedback</div>
+            <p class="modal-subtitle">We'd love to hear your thoughts! Your message will be sent to the developer.</p>
+            <form id="feedback-form" onsubmit="handleFeedback(event)">
+                <div class="form-group">
+                    <label for="feedback-name"><i class="fa-solid fa-user"></i> Your Name</label>
+                    <input type="text" id="feedback-name" name="name" placeholder="Your name" required>
+                </div>
+                <div class="form-group">
+                    <label for="feedback-subject"><i class="fa-solid fa-tag"></i> Subject</label>
+                    <input type="text" id="feedback-subject" name="subject" placeholder="What's this about?" required>
+                </div>
+                <div class="form-group">
+                    <label for="feedback-message"><i class="fa-solid fa-message"></i> Message</label>
+                    <textarea id="feedback-message" name="message" placeholder="Write your feedback here..." rows="5"
+                        required></textarea>
+                </div>
+                <button type="submit" class="auth-btn" id="feedback-submit-btn">Send Feedback <i class="fa-solid fa-paper-plane"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <header class="app-header">
+        <div class="header-main">
+            <div class="header-logo" id="header-logo" title="Go Home">
+                <i class="fa-solid fa-paw"></i> <span data-i18n="appTitle">PetPedia</span>
+            </div>
+            <div class="header-controls">
+                <!-- User Badge (shown when logged in) -->
+                <div id="user-badge" class="user-badge hidden">
+                    <i class="fa-solid fa-circle-user"></i>
+                    <span id="user-badge-name">User</span>
+                    <button id="logoutBtn" class="logout-btn" title="Log Out" onclick="handleLogout()"><i
+                            class="fa-solid fa-right-from-bracket"></i></button>
+                </div>
+            </div>
+        </div>
+        <nav class="app-nav">
+            <button id="homeNavBtn" class="nav-btn active" title="Home">
+                <i class="fa-solid fa-house"></i> <span data-i18n="homeBtn">Home</span>
+            </button>
+            <button id="animalsNavBtn" class="nav-btn" title="Animals">
+                <i class="fa-solid fa-paw"></i> <span data-i18n="animalsNavBtn">Animals</span>
+            </button>
+            <button id="quizNavBtn" class="nav-btn" title="Quiz">
+                <i class="fa-solid fa-brain"></i> <span data-i18n="quizNavBtn">Quiz</span>
+            </button>
+            <button id="aboutNavBtn" class="nav-btn" title="About">
+                <i class="fa-solid fa-circle-info"></i> <span data-i18n="aboutNavBtn">About</span>
+            </button>
+
+            <div class="custom-dropdown" id="customLangDropdown">
+                <div class="dropdown-trigger" id="langTrigger">
+                    <span id="currentLangLabel">EN</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+                <div class="dropdown-menu hidden" id="langMenu">
+                    <div class="dropdown-item active" data-value="en">English (EN)</div>
+                    <div class="dropdown-item" data-value="ph">Filipino (PH)</div>
+                    <div class="dropdown-item" data-value="zh">Mandarin (ZH)</div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Floating Controls Pill -->
+    <div class="floating-controls">
+        <button id="audioToggle" class="icon-btn" title="Toggle Sound" aria-label="Toggle Sound Effects">
+            <i class="fa-solid fa-volume-high"></i>
+        </button>
+        <button id="themeToggle" class="icon-btn active" title="Toggle Dark Mode" aria-label="Toggle Dark Mode">
+            <i class="fa-solid fa-moon"></i>
+        </button>
+    </div>
+
+    <main id="app-container">
+        <!-- 1. LANDING PAGE -->
+        <section id="landing-view" class="view active-view">
+            <div class="landing-split">
+                <div class="landing-left">
+                    <img id="landing-preview-img" src="/pic/preview.jpg" alt="Wildlife preview">
+                </div>
+                <div class="landing-right">
+                    <header class="landing-header">
+                        <h1 data-i18n="discoverTitle">Discover Wildlife</h1>
+                        <p data-i18n="discoverDesc">Explore the vibrant fauna of the Philippines.</p>
+                    </header>
+                    <div class="category-cards">
+                        <div class="category-card" data-category="general">
+                            <h2 data-i18n="generalTitle">General Animals in Philippines</h2>
+                            <p data-i18n="generalDesc">Iconic native species across the Philippine archipelago.</p>
+                        </div>
+                        <div class="category-card" data-category="aklan">
+                            <h2 data-i18n="aklanTitle">Native Animals in Aklan</h2>
+                            <p data-i18n="aklanDesc">Endemic and unique species found specifically in the province of
+                                Aklan.</p>
+                        </div>
+                        <div class="category-card" data-category="favorites" id="favorites-card" style="display: none;">
+                            <h2 data-i18n="favTitle">My Favorites <i class="fa-solid fa-heart" style="color: var(--primary-color);"></i></h2>
+                            <p data-i18n="favDesc">Animals you have bookmarked.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NEW SECTION: COMMON ANIMALS -->
+            <div class="common-animals-section" id="common-animals-section-anchor">
+                <div class="section-container">
+                    <h2 data-i18n="commonAnimalsTitle">Most Common Animals in Philippines</h2>
+                    <p data-i18n="commonAnimalsDesc">Click an animal to learn more and press next.</p>
+                    
+                    <div class="common-animals-grid" id="common-animals-grid">
+                        <div class="common-animal-card" data-animal-id="gen-1" onclick="selectCommonAnimal('gen-1')">
+                            <div class="card-img-box">
+                                <img src="/pic/carabao.jpg" alt="Carabao">
+                            </div>
+                            <span class="card-name" data-animal-name-id="gen-1">Carabao</span>
+                        </div>
+                        <div class="common-animal-card" data-animal-id="gen-2" onclick="selectCommonAnimal('gen-2')">
+                            <div class="card-img-box">
+                                <img src="/pic/eagle.jpg" alt="Philippine Eagle">
+                            </div>
+                            <span class="card-name" data-animal-name-id="gen-2">Philippine Eagle</span>
+                        </div>
+                        <div class="common-animal-card" data-animal-id="gen-10" onclick="selectCommonAnimal('gen-10')">
+                            <div class="card-img-box">
+                                <img src="/pic/tarsier.jpg" alt="Philippine Tarsier">
+                            </div>
+                            <span class="card-name" data-animal-name-id="gen-10">Philippine Tarsier</span>
+                        </div>
+                        <div class="common-animal-card" data-animal-id="gen-11" onclick="selectCommonAnimal('gen-11')">
+                            <div class="card-img-box">
+                                <img src="/pic/butanding.jpg" alt="Whale Shark">
+                            </div>
+                            <span class="card-name" data-animal-name-id="gen-11">Whale Shark</span>
+                        </div>
+                        <div class="common-animal-card" data-animal-id="gen-3" onclick="selectCommonAnimal('gen-3')">
+                            <div class="card-img-box">
+                                <img src="/pic/tamaraw.jpg" alt="Tamaraw">
+                            </div>
+                            <span class="card-name" data-animal-name-id="gen-3">Tamaraw</span>
+                        </div>
+                    </div>
+
+                    <div class="common-next-container" id="common-next-container" style="display: none;">
+                        <button class="auth-btn" id="common-next-btn" onclick="goToCommonDetail()">
+                            <span data-i18n="commonAnimalsNextBtn">Next Story</span> <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. ANIMAL LIST PAGE -->
+        <section id="list-view" class="view hidden">
+            <header class="list-header">
+                <button class="back-btn" id="list-back-btn"><i class="fa-solid fa-arrow-left"></i> <span
+                        data-i18n="backBtnList">Home</span></button>
+                <h1 id="list-title">Category Title</h1>
+            </header>
+            <div class="search-container">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="search-input" placeholder="Search for an animal..."
+                    data-i18n-placeholder="searchPlaceholder">
+            </div>
+            <div class="animal-grid" id="animal-grid">
+                <!-- Cards injected here -->
+            </div>
+        </section>
+
+        <!-- 3. ANIMAL DETAIL PAGE -->
+        <section id="detail-view" class="view hidden">
+            <header class="detail-header">
+                <button class="back-btn" id="detail-back-btn"><i class="fa-solid fa-arrow-left"></i> <span
+                        data-i18n="backBtnDetail">Back to List</span></button>
+            </header>
+            <div class="detail-layout">
+                <div class="detail-left">
+                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 0.5rem;">
+                        <h1 id="detail-title" style="margin-bottom: 0; padding-bottom: 0; border: none;">Animal Name</h1>
+                        <button id="detail-fav-btn" class="icon-btn" style="display: none; border-color: var(--primary-color); color: var(--primary-color); width: 40px; height: 40px;" title="Favorite this animal"><i class="fa-regular fa-heart"></i></button>
+                    </div>
+                    <div style="border-bottom: 2px solid var(--border-color); margin-bottom: 2rem;"></div>
+                    <div id="detail-status-container"></div>
+                    <div class="detail-section">
+                        <h3><i class="fa-solid fa-book-open"></i> <span data-i18n="detailDescLabel">Description</span>
+                        </h3>
+                        <p id="detail-desc">Loading...</p>
+                    </div>
+                    <div class="detail-section">
+                        <h3><i class="fa-solid fa-landmark"></i> <span
+                                data-i18n="detailHistLabel">History/Habitat</span></h3>
+                        <p id="detail-history">Loading...</p>
+                    </div>
+                    <div class="detail-section">
+                        <h3><i class="fa-solid fa-leaf"></i> <span data-i18n="detailDietLabel">Diet</span></h3>
+                        <p id="detail-diet">Loading...</p>
+                    </div>
+                    <div class="detail-section">
+                        <h3><i class="fa-solid fa-lightbulb"></i> <span data-i18n="detailFactsLabel">Fun Facts</span>
+                        </h3>
+                        <ul id="detail-facts">
+                            <!-- Facts injected here -->
+                        </ul>
+                    </div>
+                </div>
+                <div class="detail-right">
+                    <div class="detail-img-wrapper">
+                        <img id="detail-img" src="" alt="Animal Image">
+                        <video id="detail-video" style="display: none;" autoplay loop playsinline></video>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. QUIZ VIEW -->
+        <section id="quiz-view" class="view hidden">
+            <header class="quiz-view-header">
+                <button class="back-btn" id="quiz-back-btn"><i class="fa-solid fa-arrow-left"></i> <span data-i18n="backBtnList">Home</span></button>
+                <h1 id="quiz-view-title"><i class="fa-solid fa-brain"></i> <span data-i18n="quizTitle">Wildlife Quiz</span></h1>
+            </header>
+
+            <!-- Quiz Start Screen -->
+            <div id="quiz-start-screen" class="quiz-start-screen">
+                <div class="quiz-start-card">
+                    <div class="quiz-start-icon">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <h2 data-i18n="quizStartTitle">Test Your Knowledge!</h2>
+                    <p data-i18n="quizStartDesc">Answer questions about Philippine wildlife — identify animals, their diets, origins, and fun trivia!</p>
+                    <div class="quiz-difficulty-selector">
+                        <button class="quiz-diff-btn active" data-difficulty="10" id="diff-10"><i class="fa-solid fa-feather"></i> Quick (10)</button>
+                        <button class="quiz-diff-btn" data-difficulty="15" id="diff-15"><i class="fa-solid fa-fire"></i> Standard (15)</button>
+                        <button class="quiz-diff-btn" data-difficulty="20" id="diff-20"><i class="fa-solid fa-bolt"></i> Challenge (20)</button>
+                    </div>
+                    <button class="auth-btn quiz-start-btn" id="quiz-start-btn">
+                        <i class="fa-solid fa-play"></i> <span data-i18n="quizStartBtn">Start Quiz</span>
+                    </button>
+                    <div class="quiz-best-score" id="quiz-best-score" style="display:none;">
+                        <i class="fa-solid fa-crown"></i> <span data-i18n="quizBestScore">Best Score:</span> <strong id="quiz-best-val">0</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Active Area -->
+            <div id="quiz-active-area" class="quiz-active-area" style="display:none;">
+                <!-- Progress Bar -->
+                <div class="quiz-progress-bar-container">
+                    <div class="quiz-progress-bar" id="quiz-progress-bar"></div>
+                </div>
+                <div class="quiz-meta">
+                    <span class="quiz-question-counter" id="quiz-counter">Question 1 / 10</span>
+                    <span class="quiz-score-live" id="quiz-score-live"><i class="fa-solid fa-star"></i> 0</span>
+                </div>
+
+                <!-- Question Card -->
+                <div class="quiz-question-card" id="quiz-question-card">
+                    <div class="quiz-question-type-badge" id="quiz-type-badge"><i class="fa-solid fa-image"></i> Identify</div>
+                    <div class="quiz-question-media" id="quiz-question-media">
+                        <!-- Image shown here for visual questions -->
+                    </div>
+                    <h3 class="quiz-question-text" id="quiz-question-text">What animal is this?</h3>
+                    <div class="quiz-options" id="quiz-options">
+                        <!-- Options injected here -->
+                    </div>
+                </div>
+
+                <!-- Feedback Overlay -->
+                <div class="quiz-feedback" id="quiz-feedback" style="display:none;">
+                    <div class="quiz-feedback-icon" id="quiz-feedback-icon"></div>
+                    <p class="quiz-feedback-text" id="quiz-feedback-text">Correct!</p>
+                    <p class="quiz-feedback-detail" id="quiz-feedback-detail"></p>
+                    <button class="auth-btn quiz-next-btn" id="quiz-next-btn">
+                        <span data-i18n="quizNextBtn">Next Question</span> <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quiz Results Screen -->
+            <div id="quiz-results-screen" class="quiz-results-screen" style="display:none;">
+                <div class="quiz-results-card">
+                    <div class="quiz-results-emoji" id="quiz-results-emoji">🏆</div>
+                    <h2 class="quiz-results-title" id="quiz-results-title">Amazing!</h2>
+                    <div class="quiz-results-score-ring">
+                        <svg viewBox="0 0 120 120" class="quiz-ring-svg">
+                            <circle cx="60" cy="60" r="52" class="quiz-ring-bg"></circle>
+                            <circle cx="60" cy="60" r="52" class="quiz-ring-fill" id="quiz-ring-fill"></circle>
+                        </svg>
+                        <div class="quiz-ring-label">
+                            <span class="quiz-ring-score" id="quiz-ring-score">0</span>
+                            <span class="quiz-ring-total" id="quiz-ring-total">/ 10</span>
+                        </div>
+                    </div>
+                    <p class="quiz-results-subtitle" id="quiz-results-subtitle">You really know your Philippine wildlife!</p>
+                    <div class="quiz-results-stats">
+                        <div class="quiz-stat"><i class="fa-solid fa-check-circle" style="color:#22c55e"></i><span id="quiz-stat-correct">0</span> <small>Correct</small></div>
+                        <div class="quiz-stat"><i class="fa-solid fa-times-circle" style="color:#ef4444"></i><span id="quiz-stat-wrong">0</span> <small>Wrong</small></div>
+                        <div class="quiz-stat"><i class="fa-solid fa-percent" style="color:var(--primary-color)"></i><span id="quiz-stat-pct">0%</span> <small>Accuracy</small></div>
+                    </div>
+                    <div class="quiz-results-actions">
+                        <button class="auth-btn" id="quiz-retry-btn"><i class="fa-solid fa-rotate-right"></i> <span data-i18n="quizRetryBtn">Play Again</span></button>
+                        <button class="auth-btn guest-btn" id="quiz-home-btn"><i class="fa-solid fa-house"></i> <span data-i18n="quizHomeBtn">Go Home</span></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ENHANCED FOOTER -->
+        <footer class="app-footer" id="main-footer">
+            <div class="footer-grid">
+
+                <!-- About Column -->
+                <div class="footer-col">
+                    <div class="footer-brand">
+                        <i class="fa-solid fa-paw"></i> PetPedia
+                    </div>
+                    <p class="footer-about-desc">A mini-Wikipedia dedicated to the vibrant wildlife of the Philippines —
+                        from the national eagle to the hidden creatures of Aklan. Explore, learn, and discover.</p>
+                    <div class="footer-socials">
+                        <a href="https://www.facebook.com/lawrence.magharing.5" target="_blank"
+                            class="footer-link footer-social-link"><i class="fa-brands fa-facebook"></i> Facebook</a>
+                        <a href="https://www.instagram.com/allabout_lwrnc3/" target="_blank"
+                            class="footer-link footer-social-link"><i class="fa-brands fa-instagram"></i> Instagram</a>
+                    </div>
+                </div>
+
+                <!-- Quick Links Column -->
+                <div class="footer-col">
+                    <h4 class="footer-col-title"><i class="fa-solid fa-bolt"></i> Quick Links</h4>
+                    <ul class="footer-nav-list">
+                        <li><a href="#" class="footer-nav-link" id="footer-home-link"><i class="fa-solid fa-house"></i>
+                                Home</a></li>
+                        <li><a href="#main-footer" class="footer-nav-link" id="footer-about-link"><i
+                                    class="fa-solid fa-circle-info"></i>
+                                About</a></li>
+                        <li><a href="#" class="footer-nav-link" id="footer-general-link"><i class="fa-solid fa-paw"></i>
+                                General Animals</a></li>
+                        <li><a href="#" class="footer-nav-link" id="footer-aklan-link"><i class="fa-solid fa-leaf"></i>
+                                Aklan Animals</a></li>
+                        <li><a href="#" class="footer-nav-link" id="footer-quiz-link"><i class="fa-solid fa-brain"></i>
+                                Wildlife Quiz</a></li>
+                        <li><a href="tel:09911342744" class="footer-nav-link"><i class="fa-solid fa-phone"></i>
+                                Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Legal Column -->
+                <div class="footer-col">
+                    <h4 class="footer-col-title"><i class="fa-solid fa-scale-balanced"></i> Legal</h4>
+                    <ul class="footer-nav-list">
+                        <li><a href="#" class="footer-nav-link" id="footer-privacy-link"><i
+                                    class="fa-solid fa-shield-halved"></i> Privacy Policy</a></li>
+                        <li><a href="#" class="footer-nav-link" id="footer-terms-link"><i
+                                    class="fa-solid fa-file-contract"></i> Terms of Service</a></li>
+                    </ul>
+                    <div class="footer-feedback-wrap">
+                        <button class="feedback-btn" onclick="openFeedbackModal()">
+                            <i class="fa-solid fa-comment-dots"></i> Send Feedback
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Footer Bottom Bar -->
+            <div class="footer-bottom">
+                <p>&copy; 2026 Lawrence Magharing. <span data-i18n="footerReserved">All Rights Reserved.</span></p>
+                <p class="footer-contact-inline"><i class="fa-solid fa-phone"></i> <a href="tel:09911342744"
+                        class="footer-link">09911342744</a></p>
+            </div>
+        </footer>
+    </main>
+
+    <!-- ABOUT MODAL -->
+    <div id="about-modal" class="modal-overlay hidden" onclick="if(event.target === this) toggleAboutModal(false)">
+        <div class="modal-box about-modal-box">
+            <button class="modal-close-btn" onclick="toggleAboutModal(false)" aria-label="Close Modal">&times;</button>
+            <div class="about-content">
+                <div class="modal-logo">
+                    <i class="fa-solid fa-paw"></i> PetPedia
+                </div>
+                <h2 data-i18n="aboutModalTitle">About PetPedia</h2>
+                <div class="about-divider"></div>
+                <p class="about-story" data-i18n="aboutStory"></p>
+                
+                <div class="about-stats-grid">
+                    <div class="about-stat-item">
+                        <span class="stat-value">12+</span>
+                        <span class="stat-label" data-i18n="statAnimals">Species</span>
+                    </div>
+                    <div class="about-stat-item">
+                        <span class="stat-value">3</span>
+                        <span class="stat-label" data-i18n="statLangs">Languages</span>
+                    </div>
+                    <div class="about-stat-item">
+                        <span class="stat-value">PH</span>
+                        <span class="stat-label" data-i18n="statOrigin">Origin</span>
+                    </div>
+                </div>
+                
+                <p class="about-footer-info" data-i18n="aboutCreator"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="back-to-top-btn" title="Back to Top" aria-label="Back to Top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <script src="translations.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
