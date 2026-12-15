@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PetPedia</title>
-    <link rel="icon" type="image/png" href="/pic/logo.png">
+    <link rel="icon" type="image/png" href="pic/logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
@@ -73,7 +73,7 @@
         </div>
     </div>
     <!-- ===== ABOUT MODAL ===== -->
-    <div id="about-modal" class="modal-overlay hidden">
+    <div id="about-modal" class="modal-overlay hidden" onclick="if(event.target === this) closeAboutModal()">
         <div class="modal-box">
             <button class="modal-close-btn" onclick="closeAboutModal()"><i class="fa-solid fa-xmark"></i></button>
             <div class="modal-logo"><i class="fa-solid fa-circle-info"></i> <span data-i18n="aboutModalTitle">About
@@ -189,7 +189,7 @@
         <section id="landing-view" class="view active-view">
             <div class="landing-split">
                 <div class="landing-left">
-                    <img id="landing-preview-img" src="/pic/preview.jpg" alt="Wildlife preview">
+                    <img id="landing-preview-img" src="pic/preview.jpg" alt="Wildlife preview">
                 </div>
                 <div class="landing-right">
                     <header class="landing-header">
@@ -223,31 +223,31 @@
                     <div class="common-animals-grid" id="common-animals-grid">
                         <div class="common-animal-card" data-animal-id="gen-1" onclick="selectCommonAnimal('gen-1')">
                             <div class="card-img-box">
-                                <img src="/pic/carabao.jpg" alt="Carabao">
+                                <img src="pic/carabao.jpg" alt="Carabao">
                             </div>
                             <span class="card-name" data-animal-name-id="gen-1">Carabao</span>
                         </div>
                         <div class="common-animal-card" data-animal-id="gen-2" onclick="selectCommonAnimal('gen-2')">
                             <div class="card-img-box">
-                                <img src="/pic/eagle.jpg" alt="Philippine Eagle">
+                                <img src="pic/eagle.jpg" alt="Philippine Eagle">
                             </div>
                             <span class="card-name" data-animal-name-id="gen-2">Philippine Eagle</span>
                         </div>
                         <div class="common-animal-card" data-animal-id="gen-10" onclick="selectCommonAnimal('gen-10')">
                             <div class="card-img-box">
-                                <img src="/pic/tarsier.jpg" alt="Philippine Tarsier">
+                                <img src="pic/tarsier.jpg" alt="Philippine Tarsier">
                             </div>
                             <span class="card-name" data-animal-name-id="gen-10">Philippine Tarsier</span>
                         </div>
                         <div class="common-animal-card" data-animal-id="gen-11" onclick="selectCommonAnimal('gen-11')">
                             <div class="card-img-box">
-                                <img src="/pic/butanding.jpg" alt="Whale Shark">
+                                <img src="pic/butanding.jpg" alt="Whale Shark">
                             </div>
                             <span class="card-name" data-animal-name-id="gen-11">Whale Shark</span>
                         </div>
                         <div class="common-animal-card" data-animal-id="gen-3" onclick="selectCommonAnimal('gen-3')">
                             <div class="card-img-box">
-                                <img src="/pic/tamaraw.jpg" alt="Tamaraw">
+                                <img src="pic/tamaraw.jpg" alt="Tamaraw">
                             </div>
                             <span class="card-name" data-animal-name-id="gen-3">Tamaraw</span>
                         </div>
@@ -481,38 +481,6 @@
             </div>
         </footer>
     </main>
-
-    <!-- ABOUT MODAL -->
-    <div id="about-modal" class="modal-overlay hidden" onclick="if(event.target === this) toggleAboutModal(false)">
-        <div class="modal-box about-modal-box">
-            <button class="modal-close-btn" onclick="toggleAboutModal(false)" aria-label="Close Modal">&times;</button>
-            <div class="about-content">
-                <div class="modal-logo">
-                    <i class="fa-solid fa-paw"></i> PetPedia
-                </div>
-                <h2 data-i18n="aboutModalTitle">About PetPedia</h2>
-                <div class="about-divider"></div>
-                <p class="about-story" data-i18n="aboutStory"></p>
-                
-                <div class="about-stats-grid">
-                    <div class="about-stat-item">
-                        <span class="stat-value">12+</span>
-                        <span class="stat-label" data-i18n="statAnimals">Species</span>
-                    </div>
-                    <div class="about-stat-item">
-                        <span class="stat-value">3</span>
-                        <span class="stat-label" data-i18n="statLangs">Languages</span>
-                    </div>
-                    <div class="about-stat-item">
-                        <span class="stat-value">PH</span>
-                        <span class="stat-label" data-i18n="statOrigin">Origin</span>
-                    </div>
-                </div>
-                
-                <p class="about-footer-info" data-i18n="aboutCreator"></p>
-            </div>
-        </div>
-    </div>
 
     <!-- Back to Top Button -->
     <button id="back-to-top" class="back-to-top-btn" title="Back to Top" aria-label="Back to Top">

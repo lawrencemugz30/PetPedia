@@ -67,7 +67,7 @@ const translations = {
     animals: [
         // --- General ---
         {
-            id: "gen-1", category: "general", status: "LC", image: "/pic/carabao.jpg", video: "/pic/carabao.mp4",
+            id: "gen-1", category: "general", status: "LC", image: "pic/carabao.jpg", video: "pic/carabao.mp4",
             name: { en: "Carabao", ph: "Kalabaw", zh: "水牛" },
             desc: { 
                 en: "The carabao is a domestic water buffalo native to the Philippines. It is the country's national animal and considered deeply tied to the agricultural history of the archipelago.", 
@@ -103,7 +103,7 @@ const translations = {
             }
         },
         {
-            id: "gen-2", category: "general", status: "CR", image: "/pic/eagle.jpg", video: "/pic/eagle.mp4",
+            id: "gen-2", category: "general", status: "CR", image: "pic/eagle.jpg", video: "pic/eagle.mp4",
             name: { en: "Philippine Eagle", ph: "Agilang Pilipino", zh: "菲律宾鹰" },
             desc: { en: "Often called the Monkey-eating Eagle, the Philippine Eagle is one of the largest, rarest, and most powerful birds of prey in the world.", ph: "Madalas tawaging Monkey-eating Eagle, ang Philippine Eagle ay isa sa pinakamalalaki, pinakapambihira, at pinakamalakas na ibong maninila sa buong mundo.", zh: "菲律宾鹰常被称为食猴鹰，是世界上最大、最稀有且最强壮的猛禽之一。" },
             history: { en: "Endemic to the forests of the Philippines, it was once widespread but is now critically endangered due to massive deforestation and hunting.", ph: "Katutubo ito sa mga kagubatan ng Pilipinas. Dati itong laganap ngunit ngayon ay malubhang nanganganib dahil sa matinding pagkasira ng mga puno at pangangaso.", zh: "特有于菲律宾的森林，曾经广泛分布，但由于大规模的森林砍伐和狩猎，现已极度濒危。" },
@@ -115,7 +115,7 @@ const translations = {
             }
         },
         {
-            id: "gen-3", category: "general", status: "CR", image: "/pic/tamaraw.jpg", video: "/pic/tamaraw.mp4",
+            id: "gen-3", category: "general", status: "CR", image: "pic/tamaraw.jpg", video: "pic/tamaraw.mp4",
             name: { en: "Tamaraw", ph: "Tamaraw", zh: "塔马罗水牛" },
             desc: { en: "The Tamaraw, or Mindoro dwarf buffalo, is a small hoofed mammal endemic to the island of Mindoro in the Philippines.", ph: "Ang Tamaraw o Mindoro dwarf buffalo ay isang maliit at may kuko na mammal na katutubo lamang sa isla ng Mindoro sa Pilipinas.", zh: "塔马罗水牛，或称民都洛侏儒水牛，是特有于菲律宾民都洛岛的一种有蹄类小哺乳动物。" },
             history: { en: "Unlike the carabao, the tamaraw has never been widely domesticated. It is highly endangered, with populations reduced largely by habitat loss and historical hunting.", ph: "Hindi tulad ng kalabaw, hindi ito kailanman inalagaan o pinaamo ng mga tao. Lubhang nanganganib ito sanhi ng pagkawala ng kanilang tirahan.", zh: "与家养水牛不同，塔马罗水牛从未被广泛驯化。它高度濒危，其种群因栖息地丧失和历史上的狩猎而大幅减少。" },
@@ -127,7 +127,7 @@ const translations = {
             }
         },
         {
-            id: "gen-10", category: "general", status: "EN", image: "/pic/tarsier.jpg", video: "/pic/tarsier.mp4",
+            id: "gen-10", category: "general", status: "EN", image: "pic/tarsier.jpg", video: "pic/tarsier.mp4",
             name: { en: "Philippine Tarsier", ph: "Tarsier", zh: "眼镜猴" },
             desc: { en: "The Philippine Tarsier is a tiny, peculiar primate famous for its enormous eyes and nocturnal lifestyle.", ph: "Ang komprehensibong Philippine Tarsier ay pambihirang maliit na unggoy (primate) at pinapasikat sa mata nilang malaki at pagkagising sa gabi.", zh: "菲律宾眼镜猴是一种体型微小且奇特的灵长类动物，以巨大的眼睛和夜间活动而闻名。" },
             history: { en: "These ancient primates have survived largely unchanged for 45 million years. Today, they are mainly found in Bohol, Samar, and Leyte.", ph: "Dati pa nabibuhay sa 45 milyong taon, at ngayon makikita sila sa matataas na lugar ng Bohol, Samar, at Leyte.", zh: "这些古老的灵长类动物生存了4500万年，基本上没有发生任何进化。如今，它们主要分布在薄荷岛、萨马岛和莱特岛。" },
@@ -139,7 +139,7 @@ const translations = {
             }
         },
         {
-            id: "gen-11", category: "general", status: "EN", image: "/pic/butanding.jpg", video: "/pic/butanding.mp4",
+            id: "gen-11", category: "general", status: "EN", image: "pic/butanding.jpg", video: "pic/butanding.mp4",
             name: { en: "Whale Shark", ph: "Butanding (Pating-Bulik)", zh: "鲸鲨" },
             desc: { 
                 en: "The Whale Shark, locally known as 'Butanding', is the largest fish in the world. These gentle giants are highly migratory and are a major tourist attraction in areas like Donsol and Oslob.", 
@@ -175,7 +175,7 @@ const translations = {
             }
         },
         {
-            id: "gen-5", category: "general", status: "CR", image: "/pic/croc.jpg", video: "/pic/croc.mp4",
+            id: "gen-5", category: "general", status: "CR", image: "pic/croc.jpg", video: "pic/croc.mp4",
             name: { en: "Philippine Crocodile", ph: "Buwayang Pilipino", zh: "菲律宾鳄" },
             desc: { en: "The Philippine crocodile is a relatively small, highly threatened species of crocodile found only in the Philippines.", ph: "Ang Buwaya ng Pilipinas ay isang maliit na uri ng buwaya na nanganganib at dito lamang matatagpuan.", zh: "菲律宾鳄是一种相对较小、受到高度威胁的鳄鱼，仅在菲律宾发现。" },
             history: { en: "Once widespread across the country, it is now limited to a few fragmented wild populations in Mindanao and northern Luzon.", ph: "Dating laganap sa bansa, nalimita na lang ito ngayon sa kakaunting lugar sa Mindanao at hilagang Luzon.", zh: "它曾广泛分布于全国各地，但现在仅限于棉兰老岛和吕宋岛北部少数几个支离破碎的野生种群。" },
@@ -187,7 +187,7 @@ const translations = {
             }
         },
         {
-            id: "gen-7", category: "general", status: "LC", image: "/pic/lemur.jpg", video: "/pic/lemur.mp4",
+            id: "gen-7", category: "general", status: "LC", image: "pic/lemur.jpg", video: "pic/lemur.mp4",
             name: { en: "Flying Lemur", ph: "Kagwang", zh: "鼯猴" },
             desc: { en: "The Philippine Flying Lemur, or Colugo, is neither a true lemur nor does it truly fly. It is a specialized gliding mammal.", ph: "Ang Kagwang o Colugo, ay hindi lehitimong lemur at hindi rin nakakalipad kundi nag-glide lang; isang natatanging mammal.", zh: "菲律宾鼯猴（或称皮翼兽）既不是真正的狐猴，也不会真正飞行。它是一种擅长滑翔的哺乳动物。" },
             history: { en: "Endemic to the Mindanao faunal region, these mysterious canopy dwellers are primarily nocturnal and deeply adapted to older undisturbed forests.", ph: "Katutubo sa Mindanao, ang mga gumagalang hayop sa gabi na ito ay sanay nang tumira sa mga hindi nagagalaw na lumang gubat.", zh: "这些神秘的树冠定居者特有于棉兰老岛动物相区，主要是夜行动物，且高度适应未受破坏的原始森林。" },
@@ -199,7 +199,7 @@ const translations = {
             }
         },
         {
-            id: "gen-9", category: "general", status: "LC", image: "/pic/monitorlizard.jpg", video: "/pic/monitorlizard.mp4",
+            id: "gen-9", category: "general", status: "LC", image: "pic/monitorlizard.jpg", video: "pic/monitorlizard.mp4",
             name: { en: "Monitor Lizard", ph: "Bayawak", zh: "水巨蜥" },
             desc: { en: "Known locally as 'Bayawak', the Asian water monitor lizard is a large, semi-aquatic reptile common across the Philippines.", ph: "Tinatawag na 'Bayawak', ang water monitor lizard ay malaking reptilya at karaniwan na nakahiligan sa buong Pilipinas.", zh: "在当地被称为“Bayawak”，亚洲水巨蜥是一种在菲律宾很常见的大型半水生爬行动物。" },
             history: { en: "These highly adaptable scavengers have thrived alongside humans, though they are heavily hunted for their meat and tough skins.", ph: "Maagap silang nakaka-angkop kahit may tao, kahit na pinapangaso minsan para sa karne at balat.", zh: "这些高度适应环境的食腐动物在人类周围仍然繁衍兴旺，尽管它们因为肉和坚韧的皮而遭到大量捕杀。" },
@@ -211,7 +211,7 @@ const translations = {
             }
         },
         {
-            id: "gen-6", category: "general", status: "LC", image: "/pic/python.jpg", video: "/pic/python.mp4",
+            id: "gen-6", category: "general", status: "LC", image: "pic/python.jpg", video: "pic/python.mp4",
             name: { en: "Python", ph: "Sawa", zh: "蟒蛇" },
             desc: { en: "The Reticulated Python, heavily present in the Philippines, is the longest snake in the world and among the top three heaviest.", ph: "Ang Reticulated Python, na laganap sa Pilipinas (sawa), ay ang pinakamahabang ahas sa buong mundo.", zh: "网纹蟒在菲律宾大量存在，是世界上最长的蛇，也是三个最重的蛇种之一。" },
             history: { en: "A widespread predator in South and Southeast Asia, in the Philippines it occupies a range of habitats from heavy jungles to urban sewers.", ph: "Isang maninila sa Asya, sa Pilipinas ay makikita ito mula kagubatan hanggang sa mga imburnal sa siyudad.", zh: "它是南亚和东南亚广泛分布的捕食者。在菲律宾，它生活在从茂密丛林到城市下水道的各种栖息地。" },
@@ -223,7 +223,7 @@ const translations = {
             }
         },
         {
-            id: "gen-8", category: "general", status: "VU", image: "/pic/peacock.jpg", video: "/pic/peacock.mp4",
+            id: "gen-8", category: "general", status: "VU", image: "pic/peacock.jpg", video: "pic/peacock.mp4",
             name: { en: "Palawan Peacock-Pheasant", ph: "Tandikan", zh: "巴拉望孔雀雉" },
             desc: { en: "A stunning, medium-sized bird endemic to the lush forests of Palawan. Males display spectacular iridescent plumage.", ph: "Isang napakagandang ibon sa mga kagubatan ng Palawan. Ang lalaking Tandikan ay nagpapakita ng mala-kristal na balahibo.", zh: "一种特有于巴拉望繁茂森林的令人惊艳的中型鸟类。雄鸟展示着壮观的彩虹色羽毛。" },
             history: { en: "It is deeply significant in Palawan's local indigenous culture and is featured heavily in regional folklore.", ph: "Napakahalaga nito sa lokal at kultura sa Palawan at kasama sa maraming lokal na kwento.", zh: "它在巴拉望的当地土著文化中具有极其重要的意义，经常出现在地区民间故事中。" },
@@ -237,7 +237,7 @@ const translations = {
 
         // --- Aklan ---
         {
-            id: "ak-1", category: "aklan", status: "EN", image: "/pic/deer.jpg", video: "/pic/deer.mp4",
+            id: "ak-1", category: "aklan", status: "EN", image: "pic/deer.jpg", video: "pic/deer.mp4",
             name: { en: "Philippine Spotted Deer", ph: "Usa", zh: "菲律宾斑鹿" },
             desc: { en: "Also known as the Visayan spotted deer, it is a highly endangered nocturnal deer species found primarily in the lush forests of Panay (including Aklan) and Negros.", ph: "Tinatawag ding Visayan spotted deer, ito ay isang uri ng usa sa panggabing kabilang sa gubat ng Panay (at Aklan).", zh: "也被称为米沙鄢斑鹿，这是一种高度濒危的夜行性鹿种，主要分布在班乃岛（包括阿克兰省）和内格罗斯岛茂密的森林中。" },
             history: { en: "Once found across several Visayan islands, aggressive hunting and agricultural expansion have driven them to near extinction. They are tightly restricted to fragments of old-growth forest.", ph: "Dati'y matatagpuan sa maraming isla sa Visayas, naging bilang na sa iilang lugar dahil sa kalupitan sa pangangaso.", zh: "它们曾存在于数个米沙鄢群岛，但滥捕和农业扩张已将它们推向灭绝的边缘。它们现在被严格限制在残留的老化林片段中。" },
@@ -249,7 +249,7 @@ const translations = {
             }
         },
         {
-            id: "ak-2", category: "aklan", status: "CR", image: "/pic/warty.jpg", video: "/pic/warty.mp4",
+            id: "ak-2", category: "aklan", status: "CR", image: "pic/warty.jpg", video: "pic/warty.mp4",
             name: { en: "Visayan Warty Pig", ph: "Baboy Ramo", zh: "米沙鄢疣猪" },
             desc: { en: "A critically endangered species of wild pig endemic to the Visayan Islands, characterized by distinguishing three pairs of 'warts' on their faces.", ph: "Isang matinding nanganganib na baboy ramo endemic sa mga isla ng Visayas. Namumukod-tangi sila sa tatlong pares ng paputok (wart) sa mukha.", zh: "特有于米沙鄢群岛的一种极度濒危野猪物种，其特征是脸上有着独特的三对“疣”。" },
             history: { en: "Extinct on most islands where it formerly ranged, remaining wild populations cling to survival in Western Visayas, especially in the rugged mountains of Panay and Aklan.", ph: "Madalang na sa mga islang dati nilang pinamumuhayan; umaasa na lang sila sa kabunduking gubat ng Panay at Aklan.", zh: "由于在它曾经主要分布的大多数岛屿上现已灭绝，残存的野生种群在西米沙鄢勉强生存，特别是在班乃岛和阿克兰省崎岖的山区。" },
@@ -261,7 +261,7 @@ const translations = {
             }
         },
         {
-            id: "ak-3", category: "aklan", status: "EN", image: "/pic/hornbill.jpg", video: "/pic/hornbill.mp4",
+            id: "ak-3", category: "aklan", status: "EN", image: "pic/hornbill.jpg", video: "pic/hornbill.mp4",
             name: { en: "Visayan Hornbill", ph: "Kalaw", zh: "犀鸟" },
             desc: { en: "Also known as the Tarictic Hornbill, it is a brightly colored, medium-sized hornbill heavily present in the canopy of Aklan's remaining forests.", ph: "Maraming nakarating na tariktik doon sa mga nalalabing gubat sa Aklan. Ang mga kulay na matitingkad ang kumakatawan sa medium-sized na ibon na iyon.", zh: "也称为塔里蒂克犀鸟，这是一种中等体型的犀鸟，色彩鲜艳，大量生活在阿克兰省剩余森林的树冠中。" },
             history: { en: "Though threatened by logging, the Visayan Hornbill is deeply woven into Visayan ecology, primarily as one of the region's top seed dispersers.", ph: "Muntik nang bumaba ang lahi kaya natatakot ang mamamayan. Sila lang nagdudulot tulong paligid tungkol sa pagkalat-buto.", zh: "尽管受到伐木的威胁，米沙鄢犀鸟仍深深融入在米沙鄢的生态系统中，主要作为该地区最大一类的种子传播者。" },
@@ -273,7 +273,7 @@ const translations = {
             }
         },
         {
-            id: "ak-4", category: "aklan", status: "VU", image: "/pic/duck.jpg", video: "/pic/duck.mp4",
+            id: "ak-4", category: "aklan", status: "VU", image: "pic/duck.jpg", video: "pic/duck.mp4",
             name: { en: "Philippine Duck", ph: "Itik", zh: "菲律宾鸭" },
             desc: { en: "A large dabbling duck immediately recognizable by its bold rusty-cinnamon head and prominent dark eye-stripe.", ph: "Magaling lumangoy ang isang pato, pwede mong husgahan sa kapansin-pansing manilaw na ulo na medyo dark-striped mata.", zh: "一种大型钻水鸭，头部有明显的红棕色标记和突出的深色眼纹，非常容易辨认。" },
             history: { en: "Found in wetlands, marshes, and rice fields across the country, but has stable populations in the undisturbed wetland habitats dotting rural Aklan.", ph: "Makikita sa lahat ng magbubukid sakahan pero merong magandang dami ng lugar sa Aklan dahil sa magandang panirahan.", zh: "在全国各地的湿地、沼泽和稻田中都能找到，但在散布在阿克兰省乡村未受到破坏的湿地栖息地中有着稳定的族群。" },
@@ -285,7 +285,7 @@ const translations = {
             }
         },
         {
-            id: "ak-5", category: "aklan", status: "LC", image: "/pic/megapode.jpg", video: "/pic/megapode.mp4",
+            id: "ak-5", category: "aklan", status: "LC", image: "pic/megapode.jpg", video: "pic/megapode.mp4",
             name: { en: "Philippine Megapode", ph: "Tabon (Scrubfowl)", zh: "菲律宾营冢鸟" },
             desc: { en: "Famously known as the Tabon Scrubfowl, this is a remarkable ground-dwelling bird that looks somewhat like a plump chicken, scattered throughout coastal forests of Panay.", ph: "Kilala bilang Tabon bird, malaking hugis ibon sa lupa minsan naging kapangalan nito na parang mataba at medyo bilugan (fat chicken) na mahilig mamasyal sa Panay Island.", zh: "被称为塔帮营冢鸟而出名，这是一种卓越且居住在地面的鸟类看，起来有点像一只丰满的鸡，分布在班乃岛沿岸的森林中。" },
             history: { en: "Famous for its bizarre incubation habits, the scrubfowl has managed to survive in secondary forests and sandy coastal regions historically.", ph: "Nabuhay pa mula katutubong daan dahil may iba niyang paraan na magpapahinga at lumikas na sa karagdagang mabuhangin tabing-dagat.", zh: "营冢鸟因为其奇异的孵化习惯而闻名，历史表明它设法于受损过二次发育森林和沙地沿海地区内生存了下来。" },
@@ -297,7 +297,7 @@ const translations = {
             }
         },
         {
-            id: "ak-6", category: "aklan", status: "CR", image: "/pic/bleedingheart.jpg", video: "/pic/bleedingheart.mp4",
+            id: "ak-6", category: "aklan", status: "CR", image: "pic/bleedingheart.jpg", video: "pic/bleedingheart.mp4",
             name: { en: "Bleeding-heart", ph: "Punay / Heart Dove", zh: "稻田蛙" },
             desc: { en: "An incredibly rare, shy ground dove, bearing a distinct and vivid red patch on its white breast that looks astonishingly like a bleeding wound.", ph: "Kamangha-manghang nahihiyang klase ito dahil tinatagiliran nila magkaron ng pinaka makitang pagkawala pula malapit dibdib.", zh: "一种极其稀有且害羞的地栖型鸽子，在其白色的胸部有着独特而鲜艳的红色斑块，看起来非常像一个流血的伤口。" },
             history: { en: "Despite its name pointing to Negros, crucial populations also reside in the Northwest Panay Peninsula Natural Park covering parts of Aklan.", ph: "Ang populasyon pa nila tumatakbo doon sa may Northwest Panay Peninsula kasama Aklan sa park", zh: "尽管它的英文名字里含有“内格罗斯”字样，但其关键种群也分布在西北班乃半岛自然公园（包括阿克兰省部分地区）。" },
@@ -309,7 +309,7 @@ const translations = {
             }
         },
         {
-            id: "ak-7", category: "aklan", status: "LC", image: "/pic/frog.jpg", video: "/pic/frog.mp4",
+            id: "ak-7", category: "aklan", status: "LC", image: "pic/frog.jpg", video: "pic/frog.mp4",
             name: { en: "Green Paddy Frog", ph: "Palakang Bukid", zh: "绿稻田蛙" },
             desc: { en: "A small, brilliantly leaf-green frog commonly found near rice paddies and wetlands across agricultural zones in Aklan.", ph: "Palaka sa bukid at mas kilala nila doon as maputik, napakalinis nila kapag isinali sa madahong malakas nagpapahintulot sa Aklan.", zh: "一种小巧的亮绿叶色青蛙，通常出现在阿克兰农业区的水稻田和湿地附近。" },
             history: { en: "Vital indicators of environmental health, these frogs suffer heavily when local farmers excessively use chemical pesticides.", ph: "Mahahalaga upang malaman ang kapakanan ng paligid pero mamamatay din pag nasubsob ang pamatay (pesticides).", zh: "作为极其关键的环境健康指标物种，当当地农民过度使用化肥农药时，这些青蛙会遭受重创。" },
@@ -321,7 +321,7 @@ const translations = {
             }
         },
         {
-            id: "ak-8", category: "aklan", status: "EN", image: "/pic/panaylizard.jpg", video: "/pic/monitorlizard.mp4",
+            id: "ak-8", category: "aklan", status: "EN", image: "pic/panaylizard.jpg", video: "pic/monitorlizard.mp4",
             name: { en: "Panay Monitor Lizard", ph: "Mabitang", zh: "班乃巨蜥" },
             desc: { en: "A specialized sub-species of monitor lizard locally adapted to the dense mountain and estuarine environments of Panay Island.", ph: "Magaling sa pamamaraan niya itong lumikas mapupunta doon mga bangin o magkakasunod na kabundukan sa loob ng Panay Island.", zh: "一种高度特化在当地适应在山地植被繁密内陆与河口环境的蜥蜴亚种（特有在班乃岛）。" },
             history: { en: "A cousin of the massive Asian water monitor, this agile lizard thrives in Aklan's mangroves and heavily forested stream banks.", ph: "Magkakamag anak ng Water Lizard (Bayawak), patuloy pang nabubuhay nang mabuti sa puno tulad doon sa mangrove ng Aklan.", zh: "作为巨型亚洲水巨蜥近亲的这种敏捷的巨蜥，主要生存在阿克兰红树林和遍布水域岸上的丛林当中。" },

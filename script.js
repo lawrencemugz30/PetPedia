@@ -396,6 +396,20 @@ function renderGrid(category, searchTerm) {
     }
 }
 
+/**
+ * Display the animal's fallback image when no video is configured or video loading fails.
+ */
+function showDetailImage(detailImg, detailVideo, imageSrc) {
+    detailVideo.onerror = null;
+    detailVideo.pause();
+    detailVideo.style.display = 'none';
+    detailVideo.removeAttribute('src');
+    detailVideo.load();
+    detailImg.style.display = 'block';
+    detailImg.src = imageSrc;
+    handleImageLoad(detailImg);
+}
+
 function openDetailView(id) {
     playSound('click');
     currentAnimalId = id;
@@ -453,15 +467,17 @@ function openDetailView(id) {
         if (animal.video) {
             detailImg.style.display = 'none';
             detailVideo.style.display = 'block';
+            detailVideo.onerror = () => showDetailImage(detailImg, detailVideo, animal.image);
+            detailVideo.poster = animal.image;
             detailVideo.src = animal.video;
             detailVideo.muted = !isSoundEnabled;
             detailVideo.style.opacity = '1';
+            detailVideo.play().catch(() => {
+                detailVideo.muted = true;
+                detailVideo.play().catch(() => {});
+            });
         } else {
-            detailVideo.style.display = 'none';
-            detailVideo.src = '';
-            detailImg.style.display = 'block';
-            detailImg.src = animal.image;
-            handleImageLoad(detailImg);
+            showDetailImage(detailImg, detailVideo, animal.image);
         }
     }, 150);
 
